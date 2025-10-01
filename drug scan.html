@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drug Info QR Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background: #f4f6f9; }
+    form { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+    input, textarea, button { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+    textarea { resize: vertical; height: 60px; }
+    button { background: #007BFF; color: white; font-weight: bold; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    #qrcode { margin-top: 20px; display: flex; justify-content: center; }
+  </style>
+</head>
+<body>
+  <h2>Drug Information - QR Code Generator</h2>
+
+  <form id="drugForm">
+    <input type="text" id="name" placeholder="Drug Name" required><br>
+    <input type="date" id="mfg" required><br>
+    <input type="date" id="expiry" required><br>
+    <input type="text" id="batch" placeholder="Batch Number" required><br>
+    <textarea id="uses" placeholder="Uses" required></textarea><br>
+    <textarea id="sideEffects" placeholder="Side Effects" required></textarea><br>
+    <button type="submit">Generate QR</button>
+  </form>
+
+  <div id="qrcode"></div>
+
+  <!-- ? Correct QRCode.js link -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    document.getElementById('drugForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      // Get form data
+      let name = encodeURIComponent(document.getElementById('name').value);
+      let mfg = encodeURIComponent(document.getElementById('mfg').value);
+      let expiry = encodeURIComponent(document.getElementById('expiry').value);
+      let batch = encodeURIComponent(document.getElementById('batch').value);
+      let uses = encodeURIComponent(document.getElementById('uses').value);
+      let side = encodeURIComponent(document.getElementById('sideEffects').value);
+
+      // ? Full GitHub Pages link with your username
+      let url = `https://kamblenikhil826-ux.github.io/drug-info/drug.html?name=${name}&mfg=${mfg}&expiry=${expiry}&batch=${batch}&uses=${uses}&side=${side}
